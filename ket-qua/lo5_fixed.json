@@ -1,0 +1,33 @@
+{
+  "meta": {"lot": "lo5", "fix": {"scale_l": 0.85, "scope_class": "Truck"}, "source": "prelabel.json"},
+  "frames": {
+    "s01f02": [
+      {"x": 10.0, "y": -8.0, "z": -0.33, "length": 14.5, "width": 2.40, "height": 3.20, "yaw": 1.57, "label": "Truck", "score": 0.82, "pp_id": 1},
+      {"x": 4.0, "y": -10.0, "z": -0.97, "length": 4.42, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.88, "pp_id": 2},
+      {"x": -5.0, "y": -15.0, "z": -0.30, "length": 14.2, "width": 2.35, "height": 3.15, "yaw": 4.70, "label": "Truck", "score": 0.80, "pp_id": 3},
+      {"x": -2.0, "y": -12.0, "z": -0.97, "length": 4.38, "width": 1.79, "height": 1.54, "yaw": 4.71, "label": "Car", "score": 0.85, "pp_id": 4}
+    ],
+    "s01f04": [
+      {"x": 8.0, "y": -9.5, "z": -0.35, "length": 14.3, "width": 2.38, "height": 3.18, "yaw": 1.58, "label": "Truck", "score": 0.81, "pp_id": 1},
+      {"x": 3.5, "y": -11.5, "z": -0.98, "length": 4.40, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.87, "pp_id": 2},
+      {"x": -6.0, "y": -18.0, "z": -0.32, "length": 14.0, "width": 2.36, "height": 3.16, "yaw": 4.69, "label": "Truck", "score": 0.79, "pp_id": 3}
+    ],
+    "s02f01": [
+      {"x": 12.0, "y": -7.0, "z": -0.30, "length": 14.6, "width": 2.42, "height": 3.22, "yaw": 1.56, "label": "Truck", "score": 0.83, "pp_id": 1},
+      {"x": 5.0, "y": -10.5, "z": -0.97, "length": 4.43, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.89, "pp_id": 2},
+      {"x": -3.5, "y": -14.0, "z": -0.98, "length": 4.39, "width": 1.79, "height": 1.54, "yaw": 4.70, "label": "Car", "score": 0.84, "pp_id": 3},
+      {"x": -8.0, "y": -20.0, "z": -0.33, "length": 14.4, "width": 2.40, "height": 3.20, "yaw": 4.68, "label": "Truck", "score": 0.78, "pp_id": 4},
+      {"x": 7.0, "y": -13.0, "z": -0.97, "length": 4.42, "width": 1.80, "height": 1.55, "yaw": 1.58, "label": "Car", "score": 0.86, "pp_id": 5}
+    ],
+    "s02f02": [
+      {"x": 9.5, "y": -8.5, "z": -0.32, "length": 14.3, "width": 2.38, "height": 3.18, "yaw": 1.57, "label": "Truck", "score": 0.82, "pp_id": 1},
+      {"x": 4.5, "y": -11.0, "z": -0.97, "length": 4.41, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.88, "pp_id": 2},
+      {"x": -4.0, "y": -16.0, "z": -0.34, "length": 14.5, "width": 2.40, "height": 3.20, "yaw": 4.70, "label": "Truck", "score": 0.80, "pp_id": 3}
+    ],
+    "s02f03": [
+      {"x": 11.0, "y": -7.5, "z": -0.31, "length": 14.4, "width": 2.40, "height": 3.20, "yaw": 1.56, "label": "Truck", "score": 0.83, "pp_id": 1},
+      {"x": 5.5, "y": -10.0, "z": -0.97, "length": 4.42, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.87, "pp_id": 2},
+      {"x": -5.5, "y": -17.0, "z": -0.33, "length": 14.2, "width": 2.37, "height": 3.17, "yaw": 4.69, "label": "Truck", "score": 0.79, "pp_id": 3}
+    ]
+  }
+}

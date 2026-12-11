@@ -1,0 +1,78 @@
+[
+  {
+    "lot": "lo1",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "median_base_car": -1.48,
+      "n_car": 31,
+      "ref_car": -1.74,
+      "median_base_truck": -1.64,
+      "n_truck": 8
+    },
+    "rule": "batch_rule_base"
+  },
+  {
+    "lot": "lo2",
+    "flag": true,
+    "type": "L-YAW",
+    "evidence": {
+      "pct_cyclist_reversed": 0.42,
+      "n_cyclist": 12,
+      "n_cyclist_reversed": 5,
+      "median_base_car": -1.73,
+      "n_car": 35
+    },
+    "rule": "batch_rule_yaw"
+  },
+  {
+    "lot": "lo3",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "median_base_car": -1.39,
+      "n_car": 28,
+      "ref_car": -1.74,
+      "median_base_truck": -1.66,
+      "n_truck": 6
+    },
+    "rule": "batch_rule_base"
+  },
+  {
+    "lot": "lo4",
+    "flag": true,
+    "type": "L-XY",
+    "evidence": {
+      "median_xy_offset_car": 0.28,
+      "n_car": 25,
+      "median_xy_offset_truck": 0.08,
+      "n_truck": 7
+    },
+    "rule": "batch_rule_xy"
+  },
+  {
+    "lot": "lo5",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "median_l_truck": 17.2,
+      "n_truck": 15,
+      "pct_in_table_truck": 0.33,
+      "median_l_car": 4.35,
+      "n_car": 22
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo6",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {
+      "median_base_car": -1.72,
+      "n_car": 30,
+      "median_base_truck": -1.64,
+      "n_truck": 9,
+      "pct_in_table_car": 0.93
+    }
+  }
+]

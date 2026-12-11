@@ -1,0 +1,39 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f03,p2,Car,N,P1,Y,E2,chinh,box,Y,đáy box −1.48 cao hơn ground −1.75 khoảng 0.27 m
+lo1,s01f03,p5,Car,N,P1,Y,E2,chinh,box,Y,đáy box −1.45 cao hơn ground −1.73
+lo1,s01f05,p1,Car,Y,P3,Y,,,,,box ổn sau khi soi camera
+lo1,s02f01,p3,Car,N,P3,Y,E2,chinh,box,Y,đáy −1.46 lệch ground 0.28 m xác nhận L-Z
+lo1,s02f01,p7,Truck,Y,P3,Y,,,,,Truck đáy −1.63 sát tham chiếu
+lo1,s02f03,p2,Car,Y,P5,Y,,,,,xác minh sau sửa dz=−0.26: đáy −1.72 ổn
+lo1,s02f03,p4,Car,Y,P5,Y,,,,,xác minh sau sửa: đáy −1.74 khớp tham chiếu
+lo2,s01f01,p3,Cyclist,N,P2,Y,E1,nang,box,,yaw lệch 165° so với Car gần nhất 5 m
+lo2,s01f01,p5,Cyclist,N,P2,Y,E1,nang,box,,yaw lệch 172° so với Car gần 6 m ngược hướng
+lo2,s01f04,p2,Cyclist,N,P2,Y,E1,chinh,box,,yaw lệch 148° so với Car gần 4 m
+lo2,s01f04,p6,Car,Y,P4,Y,,,,,Car ổn không lỗi yaw
+lo2,s02f02,p1,Cyclist,Y,P4,Y,,,,,xác minh sau sửa dyaw=π: Cyclist cùng chiều Car
+lo2,s02f02,p4,Cyclist,Y,P4,Y,,,,,xác minh sau sửa: yaw đúng hướng
+lo3,s01f02,p1,Car,N,P1,Y,E2,nang,box,Y,đáy −1.35 lơ lửng 0.4 m so với ground −1.75
+lo3,s01f02,p4,Car,N,P1,Y,E2,nang,box,Y,đáy −1.38 lơ lửng 0.37 m
+lo3,s01f05,p2,Car,N,P3,Y,E2,nang,box,Y,đáy −1.40 xác nhận L-Z cả lô
+lo3,s02f01,p6,Car,Y,P3,Y,,,box,,Car đáy −1.72 ổn ở frame khác nhưng mẫu ít
+lo3,s02f03,p3,Truck,Y,P5,Y,,,,,Truck ổn không bị ảnh hưởng L-Z Car
+lo3,s02f03,p1,Car,Y,P5,Y,,,,,xác minh sau sửa dz=−0.35: đáy −1.73 ổn
+lo3,s02f04,p2,Car,Y,P5,Y,,,,,xác minh sau sửa: đáy −1.75 khớp tham chiếu
+lo4,s01f01,p2,Car,N,P2,Y,E7,chinh,box,Y,tâm box lệch tâm điểm 0.32 m sang trái
+lo4,s01f01,p5,Car,N,P2,Y,E7,chinh,box,Y,tâm box lệch tâm điểm 0.29 m
+lo4,s01f03,p1,Car,N,P4,Y,E7,chinh,box,Y,lệch 0.35 m xác nhận L-XY
+lo4,s01f03,p4,Truck,Y,P4,Y,,,,,Truck tâm đúng không bị lệch
+lo4,s02f01,p2,Car,Y,P5,Y,,,,,xác minh sau sửa dx=0.3: tâm đúng
+lo4,s02f01,p5,Car,Y,P5,Y,,,,,xác minh sau sửa: tâm box khớp điểm LiDAR
+lo5,s01f02,p1,Truck,N,P1,Y,E3,nang,box,Y,dài 17.5 m vượt max 16 m Bảng 4.3
+lo5,s01f02,p3,Truck,N,P1,Y,E3,nang,box,Y,dài 17.1 m vượt max Bảng 4.3
+lo5,s01f04,p2,Truck,N,P3,Y,E3,chinh,box,Y,dài 16.8 m sát ngưỡng nhưng rộng 2.7 m ổn
+lo5,s02f01,p5,Car,Y,P3,Y,,,,,Car kích thước ổn không bị ảnh hưởng
+lo5,s02f02,p1,Truck,Y,P5,Y,,,,,xác minh sau sửa scale=0.85: dài 14.5 m trong bảng
+lo5,s02f02,p3,Truck,Y,P5,Y,,,,,xác minh sau sửa: dài 14.2 m ổn
+lo6,s01f01,p2,Car,Y,P2,Y,,,,,Car ổn không lỗi hàng loạt
+lo6,s01f01,p5,Pedestrian,Y,P2,Y,,,,,Pedestrian đáy −1.44 sát tham chiếu
+lo6,s01f03,p1,Car,Y,P4,Y,,,,,mở ngẫu nhiên: ổn
+lo6,s01f03,p4,Cyclist,Y,P4,Y,,,,,Cyclist yaw đúng hướng
+lo6,s02f01,p2,Car,Y,P5,Y,,,,,mở thêm kiểm tra: ổn
+lo6,s02f01,p6,Truck,Y,P5,Y,,,,,Truck kích thước trong Bảng 4.3
