@@ -1,0 +1,6 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,lot,Car,dz,-0.26,trung vị đáy Car −1.48 lệch tham chiếu −1.74 khoảng 0.26 m,31,median_base=-1.48,median_base=-1.74,s02f03/p2 s02f03/p4
+lo2,lot,Cyclist,dyaw,3.14159,42% Cyclist ngược Car gần nhất; xoay π rad sửa hướng,12,42% ngược,0% ngược,s02f02/p1 s02f02/p4
+lo3,lot,Car,dz,-0.35,trung vị đáy Car −1.39 lệch tham chiếu −1.74 khoảng 0.35 m,28,median_base=-1.39,median_base=-1.74,s02f03/p1 s02f04/p2
+lo4,lot,Car,dx,0.30,trung vị lệch tâm Car 0.28 m sang trái so với tâm điểm LiDAR,25,median_offset=0.28,median_offset=0.02,s02f01/p2 s02f01/p5
+lo5,lot,Truck,scale_l,0.85,trung vị dài Truck 17.2 m vượt max 16 m Bảng 4.3; scale 0.85 đưa về 14.6 m,15,median_l=17.2,median_l=14.6,s02f02/p1 s02f02/p3

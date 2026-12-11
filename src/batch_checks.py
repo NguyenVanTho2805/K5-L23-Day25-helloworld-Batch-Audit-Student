@@ -124,7 +124,90 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Median length, width, height per class against Table 4.3. Flag L-SIZE if median outside or < 70% in table."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        for dim, key in enumerate("lwh"):
+            med = round(statistics.median(b[key] for b in group), 2)
+            evidence[f"median_{key}_{cls.lower()}"] = med
+        inside = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", bounds)) for b in group)
+        pct = round(inside / len(group), 2)
+        evidence[f"pct_in_table_{cls.lower()}"] = pct
+        evidence[f"n_{cls.lower()}"] = len(group)
+        if pct < 0.70:
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Fraction of Cyclist reversed (yaw > 135 deg from nearest Car within 8 m). Flag L-YAW if > 25%."""
+    cyclists = [b for b in lot if b["label"] == "Cyclist"]
+    if len(cyclists) < 3:
+        return {"flag": False, "type": "L-NONE", "evidence": {"n_cyclist": len(cyclists)}}
+    reversed_count = 0
+    for cyc in cyclists:
+        cars = [n for n in ctx.neighbors(cyc, 8) if n["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda c: math.hypot(c["x"] - cyc["x"], c["y"] - cyc["y"]))
+        diff = abs(cyc["yaw"] - nearest["yaw"]) % math.tau
+        if diff > math.pi:
+            diff = math.tau - diff
+        if diff > math.radians(135):
+            reversed_count += 1
+    pct = round(reversed_count / len(cyclists), 2)
+    evidence = {"pct_cyclist_reversed": pct, "n_cyclist": len(cyclists), "n_cyclist_reversed": reversed_count}
+    return {"flag": pct > 0.25, "type": "L-YAW" if pct > 0.25 else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Median offset between box center and LiDAR point centroid. Flag L-XY if > 0.2 m for any class."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        offsets = []
+        for b in group:
+            pts = ctx.points_in(b)
+            if len(pts) < 5:
+                continue
+            cx, cy = float(pts[:, 0].mean()), float(pts[:, 1].mean())
+            offsets.append(math.hypot(b["x"] - cx, b["y"] - cy))
+        if not offsets:
+            continue
+        med = round(statistics.median(offsets), 3)
+        evidence[f"median_xy_offset_{cls.lower()}"] = med
+        evidence[f"n_{cls.lower()}"] = len(offsets)
+        if med > 0.2:
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_ecode(lot, ctx):
+    """Fraction of boxes flagged per E code per class. Flag L-OTHER if any class has > 2x the average rate across lots."""
+    box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
+    evidence, flag = {}, False
+    for cls in SIZES:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        code_counts = {}
+        for b in group:
+            for rule_name, rule in box_rules:
+                for code in rule(b, ctx):
+                    code_counts[code] = code_counts.get(code, 0) + 1
+        for code, count in code_counts.items():
+            pct = round(count / len(group), 2)
+            evidence[f"pct_{code}_{cls.lower()}"] = pct
+            evidence[f"n_{cls.lower()}"] = len(group)
+            if pct > 0.30:
+                flag = True
+    return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):

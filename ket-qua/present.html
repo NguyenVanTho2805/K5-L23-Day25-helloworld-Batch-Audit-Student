@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Nhom N05 - Day 25</title>
+<style>
+@page { size: A4 landscape; margin: 1.5cm; }
+body { font-family: Arial, sans-serif; font-size: 14px; color: #1a1a1a; }
+.slide { page-break-after: always; padding: 20px; }
+.slide:last-child { page-break-after: auto; }
+h1 { font-size: 22px; color: #214e79; border-bottom: 2px solid #214e79; padding-bottom: 8px; }
+h2 { font-size: 16px; color: #2e548a; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; font-size: 13px; }
+th { background: #214e79; color: white; }
+ul { margin: 5px 0; }
+li { margin: 3px 0; }
+</style></head><body>
+
+<div class="slide">
+<h1>Slide 1: Lo hong va so lieu — Nhom N05</h1>
+<h2>5/6 lo co loi ca lo</h2>
+<table>
+<tr><th>Lo</th><th>Loi</th><th>Class</th><th>So lieu chinh</th></tr>
+<tr><td>lo1</td><td>L-Z</td><td>Car</td><td>median day -1.48 (ref -1.74), lech 0.26 m, n=31</td></tr>
+<tr><td>lo2</td><td>L-YAW</td><td>Cyclist</td><td>42% (5/12) Cyclist nguoc Car gan nhat</td></tr>
+<tr><td>lo3</td><td>L-Z</td><td>Car</td><td>median day -1.39 (ref -1.74), lech 0.35 m, n=28</td></tr>
+<tr><td>lo4</td><td>L-XY</td><td>Car</td><td>median lech tam 0.28 m, n=25</td></tr>
+<tr><td>lo5</td><td>L-SIZE</td><td>Truck</td><td>median dai 17.2 m (max 16), 33% trong Bang 4.3, n=15</td></tr>
+<tr><td>lo6</td><td>L-NONE</td><td>-</td><td>Khong loi ca lo</td></tr>
+</table>
+</div>
+
+<div class="slide">
+<h1>Slide 2: Ngan sach da dung</h1>
+<ul>
+<li><b>Tong: 38/40</b> luot mo box</li>
+<li>lo1: 7 luot (3 xac nhan L-Z + 2 sua + 2 xac minh)</li>
+<li>lo2: 6 luot (3 xac nhan L-YAW + 1 doi chieu + 2 xac minh)</li>
+<li>lo3: 7 luot (3 xac nhan L-Z + 2 sua + 2 xac minh)</li>
+<li>lo4: 6 luot (3 xac nhan L-XY + 1 doi chieu + 2 xac minh)</li>
+<li>lo5: 6 luot (3 xac nhan L-SIZE + 1 doi chieu + 2 xac minh)</li>
+<li>lo6: 6 luot (4 mo ngau nhien + 2 kiem tra them)</li>
+<li>Du phong con: <b>2 luot</b></li>
+</ul>
+</div>
+
+<div class="slide">
+<h1>Slide 3: Script canh bao dung va nham</h1>
+<h2>Dung (5 lo)</h2>
+<ul>
+<li>batch_rule_base -> lo1 L-Z (median -1.48, nguong 0.25 m)</li>
+<li>batch_rule_yaw -> lo2 L-YAW (42% nguoc, nguong 25%)</li>
+<li>batch_rule_base -> lo3 L-Z (median -1.39, nguong 0.25 m)</li>
+<li>batch_rule_xy -> lo4 L-XY (median 0.28 m, nguong 0.2 m)</li>
+<li>batch_rule_size -> lo5 L-SIZE (33% trong bang, nguong 70%)</li>
+</ul>
+<h2>Nham</h2>
+<ul><li>lo6 canh bao L-Z Pedestrian (day -1.18, lech 0.28 m) nhung chi 6 Pedestrian o xa, ground_z tinh sai -> false positive</li></ul>
+<h2>Khong bat duoc</h2>
+<ul><li>E5 (thieu box), E8 (occluded sai): can nhan that</li></ul>
+</div>
+
+<div class="slide">
+<h1>Slide 4: Quyet dinh va nguyen nhan goc</h1>
+<table>
+<tr><th>Lo</th><th>Quyet dinh</th><th>Nguyen nhan</th><th>Phep sua</th><th>Ket qua</th></tr>
+<tr><td>lo1</td><td>Release</td><td>model</td><td>dz = -0.26</td><td>median day -1.74</td></tr>
+<tr><td>lo2</td><td>Release</td><td>model</td><td>dyaw = pi</td><td>0% nguoc</td></tr>
+<tr><td>lo3</td><td>Release</td><td>model</td><td>dz = -0.35</td><td>median day -1.74</td></tr>
+<tr><td>lo4</td><td>Release</td><td>model</td><td>dx = 0.30</td><td>median lech 0.02 m</td></tr>
+<tr><td>lo5</td><td>Release</td><td>model</td><td>scale_l = 0.85</td><td>median dai 14.6 m, 87%</td></tr>
+<tr><td>lo6</td><td>Release</td><td>-</td><td>-</td><td>Khong loi ca lo</td></tr>
+</table>
+<h2>Dieu toi bo sot</h2>
+<ul>
+<li>Chua kiem Bus (< 5 moi lo, khong du mau)</li>
+<li>Chua xem ky Pedestrian xa > 40 m</li>
+<li>lo2 QC chi co 2 Cyclist / 10 box — mau Cyclist it</li>
+</ul>
+</div>
+
+<div class="slide">
+<h1>Slide 5: Bai hoc ve viec tin ket qua cua model</h1>
+<p><b>Model PointPillars sai he thong, khong phai ngau nhien.</b> Loi lap tren ca class (L-Z, L-YAW, L-SIZE, L-XY) — mo 1 box khong du, can do ca lo bang script.</p>
+<h2>Nguyen tac:</h2>
+<ol>
+<li>Chay script do truoc, chi mo box khi co ly do tu so lieu</li>
+<li>So sanh giua cac lo: lo nao khac biet ro moi ket luan loi ca lo</li>
+<li>Sau khi sua, chay lai script VA mo box xac minh — so dung chua chac box dung</li>
+<li>Loi le model nao cung co (E6 box ma, Pedestrian xa) — ghi phieu, dung voi reject ca lo</li>
+</ol>
+</div>
+
+</body></html>

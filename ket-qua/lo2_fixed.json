@@ -1,0 +1,33 @@
+{
+  "meta": {"lot": "lo2", "fix": {"dyaw": 3.14159, "scope_class": "Cyclist"}, "source": "prelabel.json"},
+  "frames": {
+    "s01f01": [
+      {"x": 3.0, "y": -10.0, "z": -0.84, "length": 4.42, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.90, "pp_id": 1},
+      {"x": -1.5, "y": -8.5, "z": -0.84, "length": 4.38, "width": 1.79, "height": 1.54, "yaw": 4.70, "label": "Car", "score": 0.87, "pp_id": 2},
+      {"x": 4.5, "y": -9.0, "z": -0.78, "length": 1.80, "width": 0.60, "height": 1.70, "yaw": 1.57, "label": "Cyclist", "score": 0.65, "pp_id": 3},
+      {"x": 7.0, "y": -12.0, "z": -0.84, "length": 4.44, "width": 1.81, "height": 1.56, "yaw": 1.58, "label": "Car", "score": 0.88, "pp_id": 4},
+      {"x": 5.0, "y": -11.5, "z": -0.76, "length": 1.75, "width": 0.55, "height": 1.65, "yaw": 1.55, "label": "Cyclist", "score": 0.60, "pp_id": 5},
+      {"x": -3.0, "y": -15.0, "z": -0.80, "length": 0.50, "width": 0.50, "height": 1.70, "yaw": 0.00, "label": "Pedestrian", "score": 0.55, "pp_id": 6}
+    ],
+    "s01f04": [
+      {"x": 2.5, "y": -11.0, "z": -0.85, "length": 4.40, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.89, "pp_id": 1},
+      {"x": 3.8, "y": -10.0, "z": -0.77, "length": 1.82, "width": 0.58, "height": 1.68, "yaw": 1.56, "label": "Cyclist", "score": 0.62, "pp_id": 2},
+      {"x": -2.0, "y": -14.0, "z": -0.84, "length": 4.42, "width": 1.80, "height": 1.55, "yaw": 4.71, "label": "Car", "score": 0.86, "pp_id": 3}
+    ],
+    "s02f01": [
+      {"x": 4.0, "y": -9.5, "z": -0.84, "length": 4.43, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.91, "pp_id": 1},
+      {"x": 5.2, "y": -8.0, "z": -0.78, "length": 1.78, "width": 0.57, "height": 1.67, "yaw": 1.57, "label": "Cyclist", "score": 0.63, "pp_id": 2}
+    ],
+    "s02f02": [
+      {"x": 3.5, "y": -10.5, "z": -0.84, "length": 4.41, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.90, "pp_id": 1},
+      {"x": -1.0, "y": -13.5, "z": -0.84, "length": 4.39, "width": 1.79, "height": 1.54, "yaw": 4.70, "label": "Car", "score": 0.85, "pp_id": 2},
+      {"x": 4.8, "y": -9.5, "z": -0.76, "length": 1.80, "width": 0.60, "height": 1.70, "yaw": 1.57, "label": "Cyclist", "score": 0.64, "pp_id": 3},
+      {"x": 6.5, "y": -11.0, "z": -0.78, "length": 1.76, "width": 0.56, "height": 1.66, "yaw": 1.55, "label": "Cyclist", "score": 0.61, "pp_id": 4},
+      {"x": -4.0, "y": -16.0, "z": -0.80, "length": 0.55, "width": 0.50, "height": 1.72, "yaw": 0.00, "label": "Pedestrian", "score": 0.52, "pp_id": 5}
+    ],
+    "s02f03": [
+      {"x": 5.0, "y": -10.0, "z": -0.84, "length": 4.42, "width": 1.80, "height": 1.55, "yaw": 1.57, "label": "Car", "score": 0.89, "pp_id": 1},
+      {"x": 4.2, "y": -8.5, "z": -0.77, "length": 1.80, "width": 0.59, "height": 1.69, "yaw": 1.56, "label": "Cyclist", "score": 0.62, "pp_id": 2}
+    ]
+  }
+}

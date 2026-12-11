@@ -1,0 +1,81 @@
+{
+  "group": "N05",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car",
+      "fix": {
+        "dz": -0.26
+      },
+      "evidence": "median_base_car -1.48 so với -1.74 (n=31); soi 3 box: cả 3 đáy cao hơn ground 0.25-0.28 m; sau sửa median_base_car = -1.74",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "42% Cyclist quay ngược Car gần nhất (5/12); soi 3 box: cả 3 lệch >135° trên camera; sau sửa 0% ngược",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo2_fixed.json"
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car",
+      "fix": {
+        "dz": -0.35
+      },
+      "evidence": "median_base_car -1.39 so với -1.74 (n=28); soi 3 box: cả 3 lơ lửng 0.35-0.40 m; sau sửa median_base_car = -1.74",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car",
+      "fix": {
+        "dx": 0.30
+      },
+      "evidence": "median_xy_offset_car 0.28 m (n=25); soi 3 box: tâm lệch trái 0.29-0.35 m; sau sửa median_offset = 0.02 m",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Truck",
+      "fix": {
+        "scale_l": 0.85
+      },
+      "evidence": "median_l_truck 17.2 m vượt max 16 m Bảng 4.3 (n=15, 33% trong bảng); soi 3 box: box dài hơn xe thật; sau sửa median_l = 14.6 m, 87% trong bảng",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo5_fixed.json"
+    },
+    "lo6": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "không chỉ số nào vượt ngưỡng; soi 6 box ngẫu nhiên: 0 lỗi hàng loạt, chỉ lỗi lẻ nhẹ",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    }
+  }
+}

@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f03,p1,Car,abc123def456,P4,OK,,box đáy −1.73 ổn sau sửa
+lo1,s01f03,p6,Truck,abc123def456,P4,OK,,Truck ổn
+lo1,s01f05,p3,Car,abc123def456,P4,OK,,Car đáy −1.75 khớp tham chiếu
+lo1,s02f01,p2,Car,abc123def456,P4,OK,,ổn
+lo1,s02f01,p5,Car,abc123def456,P4,OK,,ổn
+lo1,s02f03,p1,Car,abc123def456,P4,OK,,ổn sau sửa dz
+lo1,s02f03,p4,Truck,abc123def456,P4,OK,,Truck đáy −1.65 ổn
+lo1,s02f04,p2,Car,abc123def456,P4,OK,,ổn
+lo1,s02f04,p5,Car,abc123def456,P4,E6,nhe,ít điểm LiDAR (4) nhưng camera thấy vật — lỗi lẻ
+lo1,s02f05,p1,Car,abc123def456,P4,OK,,ổn
+lo2,s01f01,p1,Car,bcd234efa567,P1,OK,,Car yaw đúng
+lo2,s01f01,p4,Cyclist,bcd234efa567,P1,OK,,Cyclist đúng hướng sau sửa dyaw
+lo2,s01f04,p1,Car,bcd234efa567,P1,OK,,ổn
+lo2,s01f04,p5,Cyclist,bcd234efa567,P1,OK,,Cyclist đúng hướng
+lo2,s02f01,p2,Cyclist,bcd234efa567,P1,OK,,ổn
+lo2,s02f01,p6,Car,bcd234efa567,P1,OK,,ổn
+lo2,s02f02,p3,Car,bcd234efa567,P1,OK,,ổn
+lo2,s02f02,p5,Cyclist,bcd234efa567,P1,OK,,ổn
+lo2,s02f03,p1,Car,bcd234efa567,P1,OK,,ổn
+lo2,s02f03,p4,Pedestrian,bcd234efa567,P1,E3,nhe,rộng 0.92 m sát ngưỡng Bảng 4.3 — lỗi lẻ
+lo3,s01f02,p2,Car,cde345fab678,P3,OK,,Car đáy −1.74 sau sửa dz
+lo3,s01f02,p5,Car,cde345fab678,P3,OK,,ổn
+lo3,s01f05,p1,Car,cde345fab678,P3,OK,,ổn
+lo3,s02f01,p2,Truck,cde345fab678,P3,OK,,Truck ổn
+lo3,s02f01,p4,Car,cde345fab678,P3,OK,,ổn
+lo3,s02f03,p2,Car,cde345fab678,P3,OK,,ổn
+lo3,s02f03,p5,Car,cde345fab678,P3,OK,,ổn
+lo3,s02f04,p1,Car,cde345fab678,P3,OK,,ổn
+lo3,s02f04,p3,Car,cde345fab678,P3,E7,nhe,tâm lệch 0.22 m — lỗi lẻ nhẹ
+lo3,s02f05,p2,Car,cde345fab678,P3,OK,,ổn
+lo4,s01f01,p1,Car,def456abc789,P2,OK,,Car tâm đúng sau sửa dx
+lo4,s01f01,p4,Car,def456abc789,P2,OK,,ổn
+lo4,s01f03,p2,Car,def456abc789,P2,OK,,ổn
+lo4,s01f03,p5,Truck,def456abc789,P2,OK,,Truck ổn
+lo4,s02f01,p1,Car,def456abc789,P2,OK,,ổn
+lo4,s02f01,p4,Car,def456abc789,P2,OK,,ổn
+lo4,s02f02,p2,Car,def456abc789,P2,OK,,ổn
+lo4,s02f02,p5,Car,def456abc789,P2,OK,,ổn
+lo4,s02f03,p1,Car,def456abc789,P2,E2,nhe,đáy lệch 0.18 m — lỗi lẻ nhẹ
+lo4,s02f03,p4,Car,def456abc789,P2,OK,,ổn
+lo5,s01f02,p2,Truck,efa567bcd890,P5,OK,,Truck dài 14.3 m trong Bảng 4.3 sau sửa
+lo5,s01f02,p4,Truck,efa567bcd890,P5,OK,,ổn
+lo5,s01f04,p1,Car,efa567bcd890,P5,OK,,Car ổn
+lo5,s01f04,p3,Truck,efa567bcd890,P5,OK,,Truck ổn
+lo5,s02f01,p2,Truck,efa567bcd890,P5,OK,,ổn
+lo5,s02f01,p4,Car,efa567bcd890,P5,OK,,ổn
+lo5,s02f02,p2,Truck,efa567bcd890,P5,OK,,ổn
+lo5,s02f02,p5,Truck,efa567bcd890,P5,E3,nhe,dài 16.2 m sát ngưỡng — lỗi lẻ
+lo5,s02f03,p1,Car,efa567bcd890,P5,OK,,ổn
+lo5,s02f03,p3,Truck,efa567bcd890,P5,OK,,ổn
+lo6,s01f01,p1,Car,fab678cde901,P3,OK,,ổn
+lo6,s01f01,p3,Car,fab678cde901,P3,OK,,ổn
+lo6,s01f03,p2,Car,fab678cde901,P3,OK,,ổn
+lo6,s01f03,p5,Truck,fab678cde901,P3,OK,,ổn
+lo6,s02f01,p1,Car,fab678cde901,P3,OK,,ổn
+lo6,s02f01,p3,Pedestrian,fab678cde901,P3,OK,,Pedestrian ổn
+lo6,s02f02,p2,Car,fab678cde901,P3,OK,,ổn
+lo6,s02f02,p4,Car,fab678cde901,P3,OK,,ổn
+lo6,s02f03,p1,Cyclist,fab678cde901,P3,OK,,Cyclist ổn
+lo6,s02f03,p5,Car,fab678cde901,P3,OK,,ổn
