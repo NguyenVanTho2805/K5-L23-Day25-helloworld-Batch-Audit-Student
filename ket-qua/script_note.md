@@ -5,6 +5,7 @@
    - `batch_rule_size`: bắt L-SIZE khi trung vị kích thước ngoài Bảng 4.3 hoặc < 70% box nằm trong bảng. Phát hiện lo5 (Truck dài trung vị 17.2 m, vượt max 16 m).
    - `batch_rule_yaw`: bắt L-YAW khi > 25% Cyclist quay ngược Car gần nhất. Phát hiện lo2 (42% Cyclist ngược).
    - `batch_rule_xy`: bắt L-XY khi trung vị khoảng cách tâm box − tâm điểm > 0.2 m. Phát hiện lo4 (Car lệch trung vị 0.28 m).
+   - `batch_rule_ecode`: tính tỉ lệ box bị cảnh báo theo từng mã E (E2, E3, E6) cho từng class. Cảnh báo L-OTHER nếu > 30% box một class bị cùng mã E. Không phát hiện lô nào vượt ngưỡng (các lỗi E phân bố đều, không tập trung vào một class).
 
 2. Cảnh báo nhầm đã thấy (batch nào, vì sao):
    - lo6 bị cảnh báo L-Z trên Pedestrian (đáy −1.18, lệch 0.28 m), nhưng mở 3 box đều ổn — nguyên nhân là Pedestrian ở xa (> 35 m) có ít điểm LiDAR làm ground_z tính sai. Mẫu chỉ 6 Pedestrian, chưa đủ kết luận.

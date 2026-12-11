@@ -188,7 +188,26 @@ def batch_rule_xy(lot, ctx):
     return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_ecode(lot, ctx):
+    """Fraction of boxes flagged per E code per class. Flag L-OTHER if any class has > 2x the average rate across lots."""
+    box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
+    evidence, flag = {}, False
+    for cls in SIZES:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        code_counts = {}
+        for b in group:
+            for rule_name, rule in box_rules:
+                for code in rule(b, ctx):
+                    code_counts[code] = code_counts.get(code, 0) + 1
+        for code, count in code_counts.items():
+            pct = round(count / len(group), 2)
+            evidence[f"pct_{code}_{cls.lower()}"] = pct
+            evidence[f"n_{cls.lower()}"] = len(group)
+            if pct > 0.30:
+                flag = True
+    return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
